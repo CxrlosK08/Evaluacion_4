@@ -10,56 +10,14 @@ from .models import Alumno, Asignatura_semestre
 from .serializers import AlumnoSerializer, AsignaturaSerializer
 
 # Create your views here.
+@api_view(['POST', 'PUT'])
+@permission_classes([IsAuthenticated])
+def crear_alumno(request):
+    serializado = AlumnoSerializer(data=request.data)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    if serializado.is_valid():
+        serializado.save()
+        return Response(serializado.data, status=status.HTTP_201_CREATED)
 
 
 

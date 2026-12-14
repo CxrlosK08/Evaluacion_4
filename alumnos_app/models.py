@@ -4,11 +4,11 @@ from django.db import models
 
 # Create your models here.
 class Alumno(models.Model):
-    rut = models.CharField(max_length=12, unique=True, null=False, blank=False)
-    nombre = models.CharField(max_length=100, null=False, blank=False)
-    apellidos = models.CharField(max_length=100, null=False, blank=False)
-    email = models.EmailField(max_length=100, null=False, blank=False)
-    carrera = models.CharField(max_length=100, null=False, blank=False)
+    rut = models.CharField(max_length=12, unique=True, null=False)
+    nombre = models.CharField(max_length=100, null=False)
+    apellidos = models.CharField(max_length=100, null=False)
+    email = models.EmailField(max_length=100, null=False)
+    carrera = models.CharField(max_length=100, null=False)
 
     def __str__(self):
         return self.nombre
@@ -17,10 +17,10 @@ class Alumno(models.Model):
         verbose_name_plural = 'Alumnos'
         ordering = ['nombre',]
 
-class Asignatura_semestre(models.Model):
-    codigo = models.CharField(max_length=10, null=False, blank=False)
-    nombre = models.CharField(max_length=100, null=False, blank=False)
-    semestre = models.CharField(max_length=6, null=False, blank=False)
+class AsignaturaSemestre(models.Model):
+    codigo = models.CharField(max_length=10, null=False)
+    nombre = models.CharField(max_length=100, null=False)
+    semestre = models.CharField(max_length=6, null=False)
     nota_final = models.DecimalField(max_digits=2,decimal_places=1,validators=[MinValueValidator(Decimal('4.0')),MaxValueValidator(Decimal('7.0')),],)
     alumno = models.ForeignKey(Alumno,on_delete=models.CASCADE,related_name='asignaturas',)
 
